@@ -6,6 +6,7 @@ import { PROVIDER_CLI_TIMEOUT_MS as COMMAND_TIMEOUT_MS } from '@shared/constants
 
 import { getRuntimeProviderConnectTimeoutMs as connectTimeoutMs } from '../../core/domain';
 
+import { sanitizeOpenCodeConfigBoms } from './openCodeConfigBomSanitizer';
 import { recoverOpenCodeConnectApiKeyVerifyFailure } from './openCodeConnectApiKeyFallback';
 import {
   ensureOpenCodeGlobalDefaultContextPath,
@@ -1471,6 +1472,9 @@ export class AgentTeamsRuntimeProviderManagementCliClient implements RuntimeProv
         projectPath
       );
     }
+    if (input.runtimeId === 'opencode') {
+      sanitizeOpenCodeConfigBoms();
+    }
 
     const args = appendProjectPathArgs(
       ['runtime', 'providers', 'view', '--runtime', input.runtimeId, '--json', '--compact'],
@@ -1622,6 +1626,9 @@ export class AgentTeamsRuntimeProviderManagementCliClient implements RuntimeProv
         input.runtimeId,
         projectPath
       );
+    }
+    if (input.runtimeId === 'opencode') {
+      sanitizeOpenCodeConfigBoms();
     }
 
     const args = ['runtime', 'providers', 'directory', '--runtime', input.runtimeId, '--json'];
